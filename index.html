@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С Новым 2027 годом, Айкокул!</title>
+  <meta name="description" content="Личная новогодняя открытка для Айкокул: снег, салют и письмо от брата. Без готовых шаблонов и лишнего пафоса." />
+  <meta name="theme-color" content="#04060f" />
+  <meta property="og:title" content="С Новым 2027 годом, Айкокул!" />
+  <meta property="og:description" content="Сестрёнка, это тебе. Немного снега, салют и письмо — листай ниже." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:url" content="https://sajranbaevalihan88-collab.github.io/new-year-2027-aikokul/" />
+  <link rel="canonical" href="https://sajranbaevalihan88-collab.github.io/new-year-2027-aikokul/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23f3c969' stroke-width='2.2' stroke-linecap='round'><path d='M16 3v26M4.7 9.5l22.6 13M27.3 9.5L4.7 22.5'/><path d='M13 6l3 3 3-3M13 26l3-3 3 3M6.5 12.5l4 .6-1.4 3.8M25.5 19.5l-4-.6 1.4-3.8M25.5 12.5l-4 .6 1.4 3.8M6.5 19.5l4-.6-1.4-3.8'/></g></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Manrope:wght@400;600;700;800&family=Marck+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <noscript>
+    <style>
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .marquee__track { animation: none !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#letter">Перейти к письму</a>
+
+  <!-- Фон: небо, звёзды, снег и салют -->
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- Верхняя панель -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top" aria-label="Наверх — С Новым годом">
+      <svg class="brand__snow" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M16 3v26M4.7 9.5l22.6 13M27.3 9.5L4.7 22.5" />
+          <path d="M13 6l3 3 3-3M13 26l3-3 3 3M6.5 12.5l4 .6-1.4 3.8M25.5 19.5l-4-.6 1.4-3.8M25.5 12.5l-4 .6 1.4 3.8M6.5 19.5l4-.6-1.4-3.8" />
+        </g>
+      </svg>
+      <span class="brand__text">Новый год <em class="js-year">2027</em></span>
+    </a>
+    <button class="sound-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Включить музыку и звук салюта" title="Музыка и звук">
+      <svg class="ic ic--sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5z" /><line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <svg class="ic ic--sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" />
+      </svg>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="moon" aria-hidden="true">
+        <span class="moon__crater moon__crater--1"></span>
+        <span class="moon__crater moon__crater--2"></span>
+        <span class="moon__crater moon__crater--3"></span>
+      </div>
+
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="hero__eyebrow" data-reveal>
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="dateLine">Сегодня — последний день года</span>
+          </p>
+          <h1 class="hero__title" data-reveal style="--d:.08s">
+            С Новым<br />
+            <span class="text-gold">годом</span><span class="title-bang">!</span>
+          </h1>
+          <p class="hero__script" data-reveal style="--d:.16s">сестрёнка, с Новым <span class="js-year">2027</span>-м</p>
+          <p class="hero__sub" data-reveal style="--d:.22s">Сделал эту страницу для тебя, Айкокул. Не открытка из магазина и не рассылка: немного снега, салют и письмо, которое я правда хотел написать.</p>
+
+          <div class="countdown" id="countdown" data-reveal style="--d:.3s" aria-label="Обратный отсчёт до Нового года">
+            <div class="countdown__grid" id="cdGrid">
+              <div class="cd-box"><span class="cd-num" id="cdDays">00</span><span class="cd-label" id="cdDaysL">дней</span></div>
+              <div class="cd-sep" aria-hidden="true">:</div>
+              <div class="cd-box"><span class="cd-num" id="cdHours">00</span><span class="cd-label" id="cdHoursL">часов</span></div>
+              <div class="cd-sep" aria-hidden="true">:</div>
+              <div class="cd-box"><span class="cd-num" id="cdMins">00</span><span class="cd-label" id="cdMinsL">минут</span></div>
+              <div class="cd-sep" aria-hidden="true">:</div>
+              <div class="cd-box"><span class="cd-num" id="cdSecs">00</span><span class="cd-label" id="cdSecsL">секунд</span></div>
+            </div>
+            <p class="countdown__done" id="cdDone" hidden>С Новым годом! Он уже наступил.</p>
+          </div>
+
+          <div class="hero__actions" data-reveal style="--d:.38s">
+            <a class="btn btn--primary" href="#letter">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+              Читать письмо
+            </a>
+          </div>
+        </div>
+
+        <!-- Ёлка, снеговик и подарки -->
+        <div class="hero__art" data-reveal style="--d:.25s" aria-hidden="true">
+          <svg class="tree-svg" viewBox="0 0 480 520" role="img" aria-label="Нарядная новогодняя ёлка с гирляндой, подарками и снеговиком">
+            <defs>
+              <linearGradient id="treeG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2f9472" />
+                <stop offset=".55" stop-color="#17604a" />
+                <stop offset="1" stop-color="#0c4031" />
+              </linearGradient>
+              <linearGradient id="trunkG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8a5a2b" />
+                <stop offset="1" stop-color="#57360f" />
+              </linearGradient>
+              <radialGradient id="starG" cx=".5" cy=".4" r=".7">
+                <stop offset="0" stop-color="#fff8d6" />
+                <stop offset=".55" stop-color="#ffd166" />
+                <stop offset="1" stop-color="#f09318" />
+              </radialGradient>
+              <radialGradient id="ballRed" cx=".35" cy=".3" r=".8">
+                <stop offset="0" stop-color="#ff9aa6" />
+                <stop offset=".55" stop-color="#e63946" />
+                <stop offset="1" stop-color="#9d1220" />
+              </radialGradient>
+              <radialGradient id="ballGold" cx=".35" cy=".3" r=".8">
+                <stop offset="0" stop-color="#fff0bd" />
+                <stop offset=".6" stop-color="#f2bd45" />
+                <stop offset="1" stop-color="#b9791a" />
+              </radialGradient>
+              <radialGradient id="ballBlue" cx=".35" cy=".3" r=".8">
+                <stop offset="0" stop-color="#d8f3ff" />
+                <stop offset=".6" stop-color="#5aa9d6" />
+                <stop offset="1" stop-color="#2c6a96" />
+              </radialGradient>
+              <radialGradient id="snowmanG" cx=".35" cy=".3" r=".85">
+                <stop offset="0" stop-color="#ffffff" />
+                <stop offset="1" stop-color="#d7e6f7" />
+              </radialGradient>
+            </defs>
+
+            <!-- сугроб -->
+            <ellipse cx="240" cy="486" rx="205" ry="16" fill="#0a1430" opacity=".35" />
+            <ellipse cx="240" cy="478" rx="228" ry="32" fill="#eaf2ff" />
+            <ellipse cx="240" cy="470" rx="228" ry="26" fill="#f8fbff" />
+
+            <!-- маленькая ёлочка справа -->
+            <g>
+              <rect x="428" y="446" width="9" height="22" rx="3" fill="url(#trunkG)" />
+              <polygon points="432,388 458,428 406,428" fill="#0e3b2e" />
+              <polygon points="432,412 466,452 398,452" fill="#0c3327" />
+              <path d="M432 394 L412 424 M432 394 L452 424" stroke="#f2f8ff" stroke-width="5" stroke-linecap="round" opacity=".9" />
+              <path d="M432 418 L404 448 M432 418 L460 448" stroke="#f2f8ff" stroke-width="5" stroke-linecap="round" opacity=".9" />
+            </g>
+
+            <!-- снеговик слева -->
+            <g>
+              <ellipse cx="66" cy="470" rx="40" ry="8" fill="#0a1430" opacity=".18" />
+              <circle cx="66" cy="443" r="29" fill="url(#snowmanG)" />
+              <circle cx="66" cy="406" r="20" fill="url(#snowmanG)" />
+              <circle cx="66" cy="377" r="15" fill="url(#snowmanG)" />
+              <!-- руки -->
+              <path d="M48 404 L29 390 M29 390 l-9 -5 M29 390 l-1 -10" stroke="#7a4a17" stroke-width="4" stroke-linecap="round" fill="none" />
+              <path d="M84 404 L103 392 M103 392 l9 -6 M103 392 l2 -10" stroke="#7a4a17" stroke-width="4" stroke-linecap="round" fill="none" />
+              <!-- глаза и нос -->
+              <circle cx="60.5" cy="374" r="2.3" fill="#22304a" />
+              <circle cx="71.5" cy="374" r="2.3" fill="#22304a" />
+              <path d="M66 378 L85 381.5 L66 385 Z" fill="#ff8c42" />
+              <path d="M59 382 Q66 388 73 382" stroke="#22304a" stroke-width="2" fill="none" stroke-linecap="round" />
+              <!-- шарф и шапка -->
+              <rect x="50" y="389" width="32" height="9" rx="4.5" fill="#c1121f" />
+              <path d="M71 394 l10 3 -4 22 -10 -3 z" fill="#a4161a" />
+              <rect x="51" y="354" width="30" height="7" rx="3" fill="#22304a" />
+              <rect x="56" y="331" width="20" height="25" rx="4" fill="#2b3c5e" />
+              <rect x="56" y="347" width="20" height="5" fill="#c1121f" />
+              <!-- пуговицы -->
+              <circle cx="66" cy="400" r="2.4" fill="#22304a" />
+              <circle cx="66" cy="410" r="2.4" fill="#22304a" />
+              <circle cx="66" cy="434" r="2.6" fill="#22304a" />
+              <circle cx="66" cy="446" r="2.6" fill="#22304a" />
+            </g>
+
+            <!-- ствол -->
+            <rect x="238" y="404" width="24" height="58" rx="8" fill="url(#trunkG)" />
+
+            <!-- ярусы ёлки -->
+            <polygon points="250,278 392,422 108,422" fill="url(#treeG)" />
+            <polygon points="250,202 364,344 136,344" fill="url(#treeG)" />
+            <polygon points="250,128 338,252 162,252" fill="url(#treeG)" />
+            <polygon points="250,62 310,162 190,162" fill="url(#treeG)" />
+
+            <!-- снег на лапах -->
+            <g stroke="#f4f9ff" stroke-linecap="round" fill="none">
+              <path d="M250 286 L118 414" stroke-width="11" opacity=".95" />
+              <path d="M250 286 L382 414" stroke-width="11" opacity=".95" />
+              <path d="M250 210 L144 336" stroke-width="10" opacity=".95" />
+              <path d="M250 210 L356 336" stroke-width="10" opacity=".95" />
+              <path d="M250 136 L170 244" stroke-width="9" opacity=".95" />
+              <path d="M250 136 L330 244" stroke-width="9" opacity=".95" />
+              <path d="M250 70 L198 154" stroke-width="8" opacity=".95" />
+              <path d="M250 70 L302 154" stroke-width="8" opacity=".95" />
+            </g>
+
+            <!-- гирлянда: провода -->
+            <g stroke="#0a2c21" stroke-width="2.4" fill="none" opacity=".85">
+              <path d="M210 142 Q220 134 230 142 T250 142 T270 142 T290 142" />
+              <path d="M194 218 Q205 210 216 218 T238 218 T260 218 T282 218 T304 218" />
+              <path d="M180 300 Q192 292 204 300 T228 300 T252 300 T276 300 T300 300 T320 300" />
+              <path d="M156 386 Q169 378 183 386 T210 386 T237 386 T264 386 T291 386 T318 386 T344 386" />
+            </g>
+
+            <!-- шары -->
+            <g>
+              <circle cx="228" cy="108" r="8" fill="url(#ballRed)" /><circle cx="225.5" cy="105.5" r="2.2" fill="#fff" opacity=".7" />
+              <circle cx="272" cy="126" r="7" fill="url(#ballGold)" /><circle cx="269.8" cy="123.8" r="1.9" fill="#fff" opacity=".7" />
+              <circle cx="250" cy="88" r="6" fill="url(#ballBlue)" />
+              <circle cx="200" cy="176" r="9" fill="url(#ballRed)" /><circle cx="197" cy="173" r="2.5" fill="#fff" opacity=".7" />
+              <circle cx="300" cy="178" r="8" fill="url(#ballGold)" /><circle cx="297.5" cy="175.5" r="2.2" fill="#fff" opacity=".7" />
+              <circle cx="250" cy="158" r="7" fill="url(#ballBlue)" />
+              <circle cx="272" cy="205" r="8" fill="url(#ballGold)" />
+              <circle cx="222" cy="200" r="7" fill="url(#ballRed)" />
+              <circle cx="210" cy="250" r="10" fill="url(#ballRed)" /><circle cx="206.5" cy="246.5" r="2.8" fill="#fff" opacity=".7" />
+              <circle cx="292" cy="252" r="9" fill="url(#ballBlue)" /><circle cx="289" cy="249" r="2.5" fill="#fff" opacity=".7" />
+              <circle cx="250" cy="234" r="8" fill="url(#ballGold)" />
+              <circle cx="250" cy="278" r="9" fill="url(#ballRed)" />
+              <circle cx="182" cy="286" r="8" fill="url(#ballGold)" />
+              <circle cx="320" cy="288" r="8" fill="url(#ballRed)" />
+              <circle cx="190" cy="330" r="10" fill="url(#ballBlue)" /><circle cx="186.5" cy="326.5" r="2.8" fill="#fff" opacity=".7" />
+              <circle cx="312" cy="332" r="10" fill="url(#ballRed)" /><circle cx="308.5" cy="328.5" r="2.8" fill="#fff" opacity=".7" />
+              <circle cx="250" cy="316" r="9" fill="url(#ballGold)" />
+              <circle cx="225" cy="358" r="9" fill="url(#ballRed)" />
+              <circle cx="280" cy="360" r="9" fill="url(#ballBlue)" />
+              <circle cx="166" cy="372" r="8" fill="url(#ballGold)" />
+              <circle cx="336" cy="372" r="8" fill="url(#ballGold)" />
+            </g>
+
+            <!-- лампочки гирлянды -->
+            <g>
+              <circle class="bulb" cx="210" cy="142" r="5" style="color:#ffd166" />
+              <circle class="bulb" cx="230" cy="142" r="5" style="color:#ff5d6c" />
+              <circle class="bulb" cx="250" cy="142" r="5" style="color:#7fd8ff" />
+              <circle class="bulb" cx="270" cy="142" r="5" style="color:#7cf29a" />
+              <circle class="bulb" cx="290" cy="142" r="5" style="color:#ff9de2" />
+
+              <circle class="bulb" cx="194" cy="218" r="5" style="color:#7fd8ff" />
+              <circle class="bulb" cx="216" cy="218" r="5" style="color:#ffd166" />
+              <circle class="bulb" cx="238" cy="218" r="5" style="color:#ff5d6c" />
+              <circle class="bulb" cx="260" cy="218" r="5" style="color:#7cf29a" />
+              <circle class="bulb" cx="282" cy="218" r="5" style="color:#ff9de2" />
+              <circle class="bulb" cx="304" cy="218" r="5" style="color:#ffd166" />
+
+              <circle class="bulb" cx="180" cy="300" r="5" style="color:#ff5d6c" />
+              <circle class="bulb" cx="204" cy="300" r="5" style="color:#ffd166" />
+              <circle class="bulb" cx="228" cy="300" r="5" style="color:#7fd8ff" />
+              <circle class="bulb" cx="252" cy="300" r="5" style="color:#ff9de2" />
+              <circle class="bulb" cx="276" cy="300" r="5" style="color:#7cf29a" />
+              <circle class="bulb" cx="300" cy="300" r="5" style="color:#ffd166" />
+              <circle class="bulb" cx="320" cy="300" r="5" style="color:#ff5d6c" />
+
+              <circle class="bulb" cx="156" cy="386" r="5" style="color:#7cf29a" />
+              <circle class="bulb" cx="183" cy="386" r="5" style="color:#ffd166" />
+              <circle class="bulb" cx="210" cy="386" r="5" style="color:#ff5d6c" />
+              <circle class="bulb" cx="237" cy="386" r="5" style="color:#7fd8ff" />
+              <circle class="bulb" cx="264" cy="386" r="5" style="color:#ff9de2" />
+              <circle class="bulb" cx="291" cy="386" r="5" style="color:#7cf29a" />
+              <circle class="bulb" cx="318" cy="386" r="5" style="color:#ffd166" />
+              <circle class="bulb" cx="344" cy="386" r="5" style="color:#ff5d6c" />
+            </g>
+
+            <!-- звезда -->
+            <g transform="translate(250 40)">
+              <path d="M0 -27 L6.7 -9.2 L25.7 -8.3 L10.8 3.5 L15.9 21.8 L0 11.5 L-15.9 21.8 L-10.8 3.5 L-25.7 -8.3 L-6.7 -9.2 Z" fill="url(#starG)" stroke="#fff3c4" stroke-width="1.4" stroke-linejoin="round" />
+            </g>
+
+            <!-- подарки -->
+            <g>
+              <rect x="128" y="432" width="58" height="46" rx="7" fill="#d62839" />
+              <rect x="152" y="432" width="10" height="46" fill="#f6c453" />
+              <rect x="128" y="449" width="58" height="9" fill="#f6c453" />
+              <ellipse cx="150" cy="430" rx="8" ry="6" fill="#ffd98a" />
+              <ellipse cx="164" cy="430" rx="8" ry="6" fill="#ffd98a" />
+              <circle cx="157" cy="431" r="4" fill="#e8a93c" />
+
+              <rect x="292" y="438" width="64" height="42" rx="7" fill="#1d7a5f" />
+              <rect x="319" y="438" width="10" height="42" fill="#f6c453" />
+              <rect x="292" y="453" width="64" height="8" fill="#f6c453" />
+              <ellipse cx="317" cy="436" rx="8" ry="6" fill="#ffe9a8" />
+              <ellipse cx="331" cy="436" rx="8" ry="6" fill="#ffe9a8" />
+              <circle cx="324" cy="437" r="4" fill="#e8a93c" />
+
+              <rect x="213" y="446" width="48" height="34" rx="6" fill="#e8a93c" />
+              <rect x="233" y="446" width="8" height="34" fill="#b3202e" />
+              <rect x="213" y="458" width="48" height="7" fill="#b3202e" />
+              <ellipse cx="231" cy="444" rx="7" ry="5" fill="#e63946" />
+              <ellipse cx="243" cy="444" rx="7" ry="5" fill="#e63946" />
+              <circle cx="237" cy="445" r="3.6" fill="#8e1b22" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- холмы -->
+      <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,118 C230,58 430,150 720,108 C1010,68 1210,142 1440,88 L1440,200 L0,200 Z" fill="#13204e" />
+        <path d="M0,158 C260,108 520,182 780,150 C1060,116 1250,176 1440,138 L1440,200 L0,200 Z" fill="#0a1330" />
+      </svg>
+
+      <a class="scroll-hint" href="#letter" aria-label="Листай вниз к письму">
+        <span class="scroll-hint__mouse"><span class="scroll-hint__wheel"></span></span>
+        <span class="scroll-hint__text">листай вниз</span>
+      </a>
+    </section>
+
+    <!-- ============ БЕГУЩАЯ СТРОКА ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track"><div class="marquee__group">
+          <span>С Новым годом, Айкокул!</span><i class="mq-dot"></i>
+          <span>Сестрёнка</span><i class="mq-dot"></i>
+          <span>Без пафоса</span><i class="mq-dot"></i>
+          <span>Просто по-человечески</span><i class="mq-dot"></i>
+          <span>Обнимаю</span><i class="mq-dot"></i>
+          <span>2027</span><i class="mq-dot"></i>
+          <span>Твой брат</span><i class="mq-dot"></i>
+        </div>
+        <div class="marquee__group">
+          <span>С Новым годом, Айкокул!</span><i class="mq-dot"></i>
+          <span>Сестрёнка</span><i class="mq-dot"></i>
+          <span>Без пафоса</span><i class="mq-dot"></i>
+          <span>Просто по-человечески</span><i class="mq-dot"></i>
+          <span>Обнимаю</span><i class="mq-dot"></i>
+          <span>2027</span><i class="mq-dot"></i>
+          <span>Твой брат</span><i class="mq-dot"></i>
+        </div></div>
+    </div>
+
+    <!-- ============ ПИСЬМО ============ -->
+    <section class="section letter" id="letter">
+      <div class="section__head" data-reveal>
+        <p class="kicker"><span class="kicker__line"></span>Немного личного<span class="kicker__line"></span></p>
+        <h2 class="section__title">Письмо <span class="text-gold">сестре</span></h2>
+        <p class="section__sub">Без пафоса и открыток из магазина. Только то, что правда хотелось сказать тебе в этом году.</p>
+      </div>
+
+      <article class="paper" data-reveal>
+        <span class="tape tape--left" aria-hidden="true"></span>
+        <span class="tape tape--right" aria-hidden="true"></span>
+
+        <h3 class="paper__hello">Привет, Айкокул.</h3>
+
+        <p class="paper__lead">Пишу это не потому, что так принято, а потому что хочется. Открытку из магазина ты бы всё равно выбросила, а эту страницу, может, оставишь.</p>
+        <p>Мы с тобой брат и сестра, и этим всё сказано. Бывает, спорим по ерунде, бывает, неделями не находим времени нормально поговорить. Но если что-то случается, я знаю: наберу тебя — и ты ответишь. Это дорогого стоит, даже если я редко говорю такое вслух.</p>
+        <p>Спасибо, что ты рядом. За то, что выслушиваешь мои глупости, не осуждаешь, когда я творю ерунду, и умеешь сказать правду в лицо, когда остальные молчат. С тобой как-то честнее, что ли.</p>
+        <p>В новом году не буду желать тебе «всего наилучшего». Скажу проще:</p>
+        <ul class="paper__list"><li>чтобы у тебя было меньше поводов для тревоги и больше времени на нормальный отдых;</li><li>чтобы дело, которым ты занимаешься, приносило не только усталость, но и удовольствие;</li><li>чтобы рядом были люди, которые умеют тебя ценить, а не пользоваться твоей добротой;</li><li>чтобы ты не забывала о себе — не всё же спасать остальных;</li><li>чтобы на то, что хочется, а не только на то, что нужно, тоже хватало.</li></ul>
+        <p>И не будь к себе слишком строгой. Ты правда много делаешь, даже когда кажется, что результата нет. Иногда лучший план — выспаться и не решать сегодня ничего глобального.</p>
+        <p>Спасибо, что ты у меня есть. Я нечасто это говорю, но я тобой горжусь. Не за какие-то достижения, а за то, какой ты человек.</p>
+        <p class="paper__final">С Новым годом, сестрёнка. Пусть <span class="js-year">2027</span>-й будет к тебе добрее, чем уходящий.</p>
+        <p class="paper__ps">P.S. Если станет скучно — ткни в тёмное небо, там салют. Считай, это маленький персональный фейерверк.</p>
+
+        <div class="paper__sign">
+          <span class="sign-name">Обнимаю, твой брат</span>
+          <span class="sign-date">31 декабря · канун Нового года</span>
+        </div>
+
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="46" height="46">
+            <g fill="none" stroke="#ffe9b8" stroke-width="2.6" stroke-linecap="round">
+              <path d="M32 10v44M13 21l38 22M51 21 13 43" />
+              <path d="M27 15l5 5 5-5M27 49l5-5 5 5" />
+            </g>
+          </svg>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand brand--footer" href="#top">
+      <svg class="brand__snow" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M16 3v26M4.7 9.5l22.6 13M27.3 9.5L4.7 22.5" />
+        </g>
+      </svg>
+      <span>Сделано вручную, под мандарины и без лишнего пафоса</span>
+    </a>
+    <p class="footer__meta">
+      Зима <span id="jsYearPrev">2026</span> → <span class="js-year">2027</span>
+      <span class="footer__sep">·</span>
+      <a href="#top" class="footer__top">наверх ↑</a>
+    </p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
